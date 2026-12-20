@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "relay",
+  "style": "polar",
+  "name": "Night Relay",
+  "code": "NR-04",
+  "bpm": 80,
+  "scenes": [
+    {
+      "type": "signal",
+      "title": "Carrier found",
+      "label": "Deep space network",
+      "note": "We have a signal. Hold this frequency.",
+      "beats": 6,
+      "sound": "radio"
+    },
+    {
+      "type": "model",
+      "model": "orbiter",
+      "title": "Relay 04",
+      "label": "Orbital platform",
+      "note": "The relay has one pass left before we lose the link.",
+      "beats": 10,
+      "camera": "orbit",
+      "yaw": -18,
+      "sound": "lock"
+    },
+    {
+      "type": "globe",
+      "title": "Reykjavík",
+      "label": "Ground station",
+      "point": [
+        -21.94,
+        64.146
+      ],
+      "beats": 8,
+      "sound": "room",
+      "note": "Route the transmission through the northern station."
+    },
+    {
+      "type": "title",
+      "title": "Night Relay",
+      "label": "Uplink confirmed",
+      "note": "The channel is yours.",
+      "beats": 6,
+      "sound": "impact"
+    }
+  ],
+  "$schema": "../../docs/briefing.schema.json"
+}

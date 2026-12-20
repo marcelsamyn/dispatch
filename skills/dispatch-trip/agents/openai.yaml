@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dispatch Trip"
+  short_description: "Turn a travel plan into a vertical Dispatch video"
+  default_prompt: "Use $dispatch-trip to make a 30-second vertical video of my trip."

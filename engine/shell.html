@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dispatch • Mission Studio</title>
+<!--STYLE--></head>
+<body>
+<header><div class="brand"><i></i>DISPATCH <small>MISSION STUDIO</small></div><button id="openPlan" hidden>Itinerary</button><div class="tools"><button id="new">New</button><button id="open">Open</button><input id="file" type="file" accept=".json" hidden><button id="save">Save project ↓</button></div></header>
+<main inert><section>
+<div id="frame"><canvas id="screen" width="1280" height="800" aria-label="Interactive briefing scene. Drag to rotate spatial views."></canvas></div>
+<div id="browse">
+<button id="previousScene" aria-label="Previous scene">↑</button>
+<span id="position"></span>
+<button id="nextScene" aria-label="Next scene">↓</button>
+<span class="hint">Swipe ↑ ↓ for scenes</span>
+<button id="aspect" aria-label="Portrait preview" aria-pressed="false">9:16</button>
+</div>
+<div id="transport"><button id="play">▶ Play</button><input id="seek" aria-label="Playhead" type="range" min="0" max="1" value="0" step=".001"><output id="time">00:00</output><button aria-pressed="false" id="sound">Audio off</button></div>
+<div class="author ribbon"><button id="mapOpen">⌖ &nbsp; Map scene</button><label>Style<select id="theme"></select></label><span id="format">THREE.JS &nbsp; / &nbsp; WGS 84</span></div>
+<details id="edit"><summary>Edit briefing</summary>
+<form id="editor">
+<label class="long">Sequence name<input id="name" required></label>
+<label>BPM<input id="bpm" type="number" step="any" min="20" max="300" required></label>
+<label>Beats<input id="beats" type="number" step="any" min="0.05" max="1024" required></label>
+<label class="long">Scene title<input id="title" required></label>
+<label class="long">Section label<input id="label"></label>
+<label class="full">Caption<input id="note"></label>
+<label class="full">Trip details (up to four lines)<textarea id="details" rows="4"></textarea></label>
+<label class="long">Local time with UTC offset<input id="localTime" placeholder="2026-10-22T08:56:00+02:00"></label>
+<label class="long">Schedule<select id="sampleItinerary"><option value="plan">Trip plan</option><option value="sample">Sample itinerary</option></select></label>
+<label id="arriveAtRow" class="long">Arrival with UTC offset<input id="arriveAt" placeholder="2026-10-22T14:30:00+02:00"></label>
+<label id="fromRow">Departure<input id="from"></label><label id="toRow">Arrival<input id="to"></label>
+<label class="full" id="routeRow">Route points (longitude, latitude per line)<textarea id="route" rows="4" placeholder="4.48444, 50.901402&#10;-6.262121, 53.428713"></textarea></label>
+<label class="full" id="routeCreditRow">Route source and license<input id="routeCredit"></label>
+<label class="long" id="alternativeRow">Route history<select id="alternative"><option value="main">Include in later maps</option><option value="option">Optional leg only</option></select></label>
+<label>Longitude<input type="number" id="lon" min="-180" max="180" step="any"></label>
+<label>Latitude<input type="number" id="lat" min="-90" max="90" step="any"></label>
+<label>Elevation (m)<input type="number" id="elevation" step="any"></label>
+<label>Effect<select id="fx"></select></label>
+<label class="long">Narration<select id="voice"></select></label>
+<label class="long">Briefing music<select id="music"></select></label>
+<label class="long" id="energyRow" hidden>Score energy for this shot (%)<input type="number" id="energy" min="0" max="100" step="any"></label>
+<label class="long">Selection sound<select id="selectionSound"></select></label>
+<label class="long">Motion effects (%)<input type="number" id="motionVolume" min="0" max="100" step="any"></label>
+<label class="long" id="areaRow">Map under scene<select id="area"></select></label>
+<label class="long" id="modelRow">Library model<select id="model"></select></label>
+<label id="cameraRow">Camera<select id="camera"><option>orbit</option><option>push</option><option>profile</option></select></label>
+<label id="yawRow">Yaw (°)<input id="yaw" type="number" step="any"></label>
+<label id="reliefRow">Terrain scale<input id="relief" type="number" min="0" max="6" step="any"></label>
+<label class="full" id="pictureRow">Replace pictures (up to 5 for a dossier)<input type="file" id="pictures" multiple accept="image/jpeg,image/png,image/webp"></label>
+<div class="full actions"><button id="apply">Apply changes</button><button type="button" id="prev">Move earlier</button><button type="button" id="next">Move later</button><button type="button" id="copy">Duplicate</button><button type="button" id="remove">Remove</button></div>
+<div class="full actions"><select id="kind" aria-label="New scene type"></select><button type="button" id="insert">Insert after</button><button type="button" id="append">Append scenes</button></div>
+<span role="status" id="status" class="full">Save your project before closing to keep your changes.</span>
+</form></details>
+</section>
+<aside><label for="project">SEQUENCE</label><select id="project"></select>
+<div id="stats"></div><nav id="list" aria-label="Scenes"></nav>
+<div class="meta">Drag to orbit · ← → change scene<br>Space to play · H toggles graphics</div></aside></main>
+<footer><span id="message" role="status">Ready • local playback</span><span>DISPATCH &nbsp;/&nbsp; 01</span></footer>
+<dialog id="plan" aria-label="Trip itinerary"></dialog>
+<dialog id="mapBox">
+<div class="tools"><strong>Map scene</strong><button id="closeMap">Close ×</button></div>
+<label>Source<select id="mapSource"></select></label>
+<div id="online">
+<div class="actions"><label>Longitude<input type="number" id="east" step="any"></label><label>Latitude<input type="number" id="north" step="any"></label>
+<label>Zoom<input type="number" id="zoom" step="1" value="14" min="6" max="16"></label></div>
+<div class="actions"><label><input id="terrain" type="checkbox" checked> Elevation</label><label><input id="buildings" type="checkbox" checked> Buildings</label><button id="fetchMap">Load map</button></div>
+<small>Load sends tile coordinates to OpenFreeMap and, with elevation, Mapterhorn. Click the preview to set a new centre and reload.</small></div>
+<div class="preview"><img id="mapImage" alt="Map preview"><i></i></div>
+<div id="mapInfo" role="status"></div>
+<div class="actions"><input id="mapTitle" value="Survey" aria-label="Map scene title"><button id="placeMap">Insert scene</button><button id="downloadMap">Save map asset</button></div>
+</dialog>
+<!--ENGINE-->
+</body></html>

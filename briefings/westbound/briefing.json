@@ -1,0 +1,95 @@
+{
+  "$schema": "../../docs/briefing.schema.json",
+  "id": "westbound",
+  "version": 1,
+  "name": "Westbound • Flight study",
+  "code": "WB 04",
+  "bpm": 80,
+  "style": "ember",
+  "scenes": [
+    {
+      "type": "flight",
+      "title": "Dublin",
+      "label": "BRU  →  DUB    /    BOEING 737 MAX 8",
+      "model": "boeing-737-max-8",
+      "beats": 9,
+      "route": [
+        [
+          4.48444,
+          50.901402
+        ],
+        [
+          -6.262121,
+          53.428713
+        ]
+      ],
+      "endpoints": [
+        "Brussels",
+        "Dublin"
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "New York",
+      "label": "DUB  →  JFK    /    AIRBUS A320NEO",
+      "model": "airbus-a320neo",
+      "beats": 9,
+      "route": [
+        [
+          -6.262121,
+          53.428713
+        ],
+        [
+          -73.779317,
+          40.639447
+        ]
+      ],
+      "endpoints": [
+        "Dublin",
+        "New York"
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "San Francisco",
+      "label": "JFK  →  SFO    /    BOEING 737 MAX 8",
+      "model": "boeing-737-max-8",
+      "beats": 9,
+      "route": [
+        [
+          -73.779317,
+          40.639447
+        ],
+        [
+          -122.374821,
+          37.619806
+        ]
+      ],
+      "endpoints": [
+        "New York",
+        "San Francisco"
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "Tokyo",
+      "label": "SFO  →  HND    /    BOEING 747 400",
+      "model": "boeing-747-400",
+      "beats": 9,
+      "route": [
+        [
+          -122.374821,
+          37.619806
+        ],
+        [
+          139.786958,
+          35.549678
+        ]
+      ],
+      "endpoints": [
+        "San Francisco",
+        "Tokyo"
+      ]
+    }
+  ]
+}

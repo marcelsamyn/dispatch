@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "signal",
+  "style": "polar",
+  "name": "Signal Room",
+  "code": "SR–02",
+  "bpm": 84,
+  "scenes": [
+    {
+      "type": "signal",
+      "title": "Signal Room",
+      "label": "Listening session • 01",
+      "beats": 8,
+      "sound": "radio",
+      "note": "A listening test for the sound of a room."
+    },
+    {
+      "type": "signal",
+      "title": "Low frequency",
+      "label": "Sample • Mechanical room",
+      "beats": 8,
+      "sound": "room",
+      "note": "Listen for the low rumble underneath the hiss."
+    },
+    {
+      "type": "signal",
+      "title": "Passing train",
+      "label": "Sample • Motion",
+      "beats": 4,
+      "sound": "flyby",
+      "note": "The pitch falls as the source moves away."
+    },
+    {
+      "type": "title",
+      "title": "Signal Room",
+      "label": "End of session",
+      "beats": 5,
+      "sound": "lock",
+      "note": "Session archived."
+    }
+  ],
+  "$schema": "../../docs/briefing.schema.json"
+}

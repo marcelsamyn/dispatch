@@ -1,0 +1,544 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dispatch briefing v1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 300
+    },
+    "mix": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "style": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "music": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "score": {
+      "type": "object",
+      "required": ["bpm", "stems"],
+      "properties": {
+        "bpm": { "type": "number", "minimum": 20, "maximum": 300 },
+        "stems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["sound", "beats", "quiet", "full"],
+            "properties": {
+              "sound": { "$ref": "#/properties/music" },
+              "beats": { "type": "number", "exclusiveMinimum": 0, "maximum": 1024 },
+              "quiet": { "$ref": "#/$defs/level" },
+              "full": { "$ref": "#/$defs/level" }
+            }
+          }
+        }
+      }
+    },
+    "selectionSound": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "motionVolume": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "itinerary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["localTime", "title", "description"],
+        "properties": {
+          "localTime": { "$ref": "#/$defs/time" },
+          "until": { "$ref": "#/$defs/time" },
+          "title": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "alternative": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://(?:[a-zA-Z0-9-]+[.])+[a-zA-Z]{2,}(?:/[^\\s]*)?$" },
+          "tripType": { "enum": ["Trip", "TrainTrip", "BusTrip"] }
+        },
+        "dependentRequired": { "tripType": ["until"] }
+      }
+    },
+    "sampleItinerary": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "name",
+    "code",
+    "style",
+    "bpm",
+    "scenes"
+  ],
+  "$defs": {
+    "level": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scene": {
+      "type": "object",
+      "required": [
+        "type",
+        "title",
+        "beats"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "city",
+            "model",
+            "intro",
+            "title",
+            "globe",
+            "dossier",
+            "signal",
+            "station",
+            "train",
+            "tram",
+            "bus",
+            "flight",
+            "trail"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]+$"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "beats": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "point": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "alternative": { "type": "boolean" },
+        "routeCredit": { "type": "string" },
+        "route": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "minItems": 2
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "elevation": {
+          "type": "number"
+        },
+        "energy": { "$ref": "#/$defs/level" },
+        "relief": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "sound": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "map": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "city": {
+          "type": "object",
+          "required": [
+            "image",
+            "size",
+            "widthM",
+            "heights",
+            "credit"
+          ],
+          "properties": {
+            "center": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/scene/properties/point"
+                }
+              ],
+              "maxItems": 2
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "camera": {
+          "enum": [
+            "orbit",
+            "push",
+            "profile"
+          ]
+        },
+        "photos": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          }
+        },
+        "photo": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "pictures": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "zoom": {
+          "type": "number"
+        },
+        "voice": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "endpoints": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "localTime": {
+          "$ref": "#/$defs/time"
+        },
+        "arriveAt": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "model"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "model"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dossier"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "photos"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "globe"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "point"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "city"
+              }
+            }
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": [
+                  "city"
+                ]
+              },
+              {
+                "required": [
+                  "map"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "map"
+                ]
+              },
+              {
+                "required": [
+                  "city"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "city",
+                  "station",
+                  "model",
+                  "train", "tram", "bus",
+                  "trail"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "city",
+                "map"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "station",
+                  "model",
+                  "train", "tram", "bus",
+                  "trail"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "city": {
+                "required": [
+                  "center"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "required": ["alternative"] },
+          "then": { "properties": { "type": { "enum": ["trail", "train", "tram", "bus", "flight"] } } }
+        },
+        {
+          "if": { "required": ["endpoints"] },
+          "then": { "properties": { "type": { "enum": ["trail", "train", "tram", "bus", "flight"] } } }
+        },
+        {
+          "if": { "required": ["arriveAt"] },
+          "then": {
+            "required": ["localTime"],
+            "properties": { "type": { "enum": ["trail", "train", "tram", "bus", "flight"] } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "flight" } } },
+          "then": {
+            "required": ["route"],
+            "properties": { "model": { "enum": ["airbus-a320neo", "boeing-737-max-8", "boeing-747-400"] } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "enum": ["train", "tram", "bus"] } },
+            "anyOf": [ { "required": ["city"] }, { "required": ["map"] }, { "required": ["endpoints"] } ]
+          },
+          "then": { "required": ["route"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "train" } } },
+          "then": { "properties": { "model": { "enum": ["train-intercity", "train-double-deck"] } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "tram" } } },
+          "then": { "properties": { "model": { "const": "tram-articulated" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "bus" } } },
+          "then": { "properties": { "model": { "const": "bus-city" } } }
+        }
+      ]
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[1-9][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][+-]([01][0-9]|2[0-3]):[0-5][0-9]$"
+    }
+  },
+  "allOf": [
+    { "not": { "required": ["score", "music"] } },
+    { "not": { "required": ["score", "mix"] } },
+    {
+      "if": {
+        "required": [
+          "mix"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "music"
+              ]
+            },
+            {
+              "required": [
+                "selectionSound"
+              ]
+            },
+            {
+              "properties": {
+                "scenes": {
+                  "contains": {
+                    "required": [
+                      "voice"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "motionVolume"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
